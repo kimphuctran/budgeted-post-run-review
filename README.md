@@ -7,6 +7,26 @@ chooses among qualified control charts using a belief about the operating
 regime. After a monitored run it can request an informative response, update
 the belief and reserve remaining reviews for future decisions.
 
+## Interactive replay dashboard
+
+![Policy cost and review-budget dashboard from a completed synthetic replay](docs/images/replay-dashboard.png)
+
+Open [the example HTML report](docs/replay-dashboard.html) locally in a browser
+after cloning or downloading the repository. The data-schema selector updates
+the policy comparison without requiring a server.
+
+To regenerate the report from a fresh synthetic replay:
+
+```bash
+python quick_replay.py --campaigns 100 --output runs/interface-example
+python report_dashboard.py runs/interface-example
+```
+
+The example shows 100 paired campaigns for each of five synthetic tasks
+(500 paired campaigns, nine policies), with 24 runs per campaign and at most
+four reviews. It is an illustrative quick replay, not the full paper experiment
+or evidence of statistically significant superiority.
+
 ## Installation and quick execution
 
 Python 3.12 is the reference environment. The following six packages are
