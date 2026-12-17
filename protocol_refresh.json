@@ -1,0 +1,78 @@
+{
+  "created_utc": "2026-10-30T21:28:55.593098+00:00",
+  "specification": {
+    "tasks": [
+      "continuous_univariate_000",
+      "binomial_univariate_000",
+      "poisson_univariate_000",
+      "continuous_multivariate_000",
+      "multinomial_multivariate_000"
+    ],
+    "outer_replications_per_task": 8,
+    "alternative_scenarios": 4,
+    "selection_paths_per_scenario": 384,
+    "assessment_paths_per_scenario": 768,
+    "raw_path_horizon": 300,
+    "path_generation_chunk_size": 256,
+    "original_reference_models_and_thresholds": "Frozen and reused exactly, including original null certificates; no fresh calibration or null certification.",
+    "selection_rng_phase": "2000+2*rep, rep in 0,...,7; existing charts.rng_for includes original seed, schema, task index and scenario",
+    "assessment_rng_phase": "2001+2*rep",
+    "model_freeze": "Each selection model and complete policy-table hash is recorded before its independent raw assessment paths are generated.",
+    "settings": [
+      {
+        "name": "nominal",
+        "environment": {}
+      },
+      {
+        "name": "persistence_0p5",
+        "environment": {
+          "stay": 0.5
+        }
+      }
+    ],
+    "campaigns_per_replication_setting": 1000,
+    "policies": [
+      "planning_no_review",
+      "selective_joint",
+      "periodic_joint",
+      "selective_factorized"
+    ],
+    "contrasts": [
+      [
+        "selective_joint",
+        "planning_no_review"
+      ],
+      [
+        "selective_joint",
+        "periodic_joint"
+      ],
+      [
+        "selective_joint",
+        "selective_factorized"
+      ]
+    ],
+    "config": {
+      "horizon": 24,
+      "budget": 4,
+      "grid_size": 81,
+      "stay": 0.95,
+      "review_error": 0.1,
+      "review_missing": 0.1,
+      "review_cost": 0.01,
+      "switch_cost": 0.005,
+      "pseudocount": 0.5,
+      "initial_belief": 0.5
+    },
+    "query_tie_tolerance": 1e-12,
+    "campaign_seed": "first8SHA256bytes little endian of QREI-refresh-20261030:{task}:{rep}:{setting}",
+    "uncertainty": "Equal weight on five fixed schema tasks. Independent outer-replication means vary empirical outcome fitting, raw assessment banks and campaign replay. Welch-Satterthwaite t intervals approximate this outer uncertainty; separately report conditional campaign MC standard error. Stratified outer bootstrap resamples8replicates within each fixed task.",
+    "claims_excluded": "Does not include threshold/reference-fit uncertainty, new data-generating laws, human subjects or between-industrial-site generalization."
+  },
+  "source_sha256": {
+    "refresh_study.py": "ba0a0956908f6f8e4820fcebc1c6e827394dc3fa91b5842014133a869c5a5789",
+    "expanded_replay.py": "cb0a25d2dbbe8696094f647769cd9a19f4e6033a4010b8823bf4260f2080f553",
+    "expanded_kernel.cpp": "d0423aa9559134bd33bf31f2a9997df76f07f38507467473a04f84afe6027645",
+    "charts.py": "a06e8c944202d86b0914680be945c6bbf8639b0a37eeb46056e14af5dc508034",
+    "rl.py": "c4d99813d13d335e166a4a1d96cb4bd13ad0bb176ed55ce6b3b53cb1dcdabb60"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "created_utc": "2026-10-31T14:27:10.262029+00:00",
+  "specification": {
+    "study": "Faithful cost decomposition and exact stored-table belief regions",
+    "tasks": [
+      "continuous_univariate_000",
+      "continuous_univariate_004",
+      "binomial_univariate_000",
+      "binomial_univariate_004",
+      "poisson_univariate_000",
+      "poisson_univariate_004",
+      "continuous_multivariate_000",
+      "continuous_multivariate_004",
+      "multinomial_multivariate_000",
+      "multinomial_multivariate_004"
+    ],
+    "laws": [
+      {
+        "name": "nominal",
+        "environment": {}
+      },
+      {
+        "name": "persistence_0p5",
+        "environment": {
+          "stay": 0.5
+        }
+      }
+    ],
+    "campaigns_per_task_law": 250,
+    "horizon": 24,
+    "fresh_decision_states": 120000,
+    "policy": "Existing frozen selective 81-point model; no refitting or tuning",
+    "seed_rule": "First8 SHA256bytes little endian of QREI-decision-explanations-20261031-v1:{task}:{law}",
+    "query_tolerance": 1e-12,
+    "numerical_absolute_tolerance": 2e-12,
+    "chart_explanation": "Alternative minus selected stored-Q interpolation; nodal detection, switching and continuation residual interpolated with identical runtime weights",
+    "query_explanation": "Information component minus token opportunity component minus review charge; raw signed components retained",
+    "backend_distinction": "C++ query weights divide by stored O outcome probability; original Python function divides by sum of stored K joint probabilities. Each normalization is reconstructed and their difference is measured.",
+    "scope": "Numerical agreement on fresh fixed-bank simulated campaign tapes, and exact real-arithmetic regions conditional on frozen binary64 table constants; no causal, model-uncertainty, policy-performance or industrial validation claim",
+    "exact_regions": {
+      "states": "All 24states of campaign0 in each of20fresh task-law cells, plus all48states of the two original prespecified selective worked trajectories",
+      "chart": "All common grid knots and pairwise affine roots; exact Fraction arithmetic with smallest-index tie rule",
+      "query": "Outcome-normalized C++ adapter at tolerance1e-12; grid-knot preimages under all Bayesian updates, then exact affine roots after multiplication by positive O probability",
+      "original_case_query_scope": "Original case states are re-evaluated by the outcome-normalized adapter for the interval audit; original-Python cost components are also reported. This is not a claim of bitwise equivalence between backends.",
+      "radius": "Distance from recorded belief to nearest different-decision region, capped at1, with exact endpoint inclusion; full-domain states explicitly tagged",
+      "structural_states": "No tokens or one run left yields no-query over the entire belief domain",
+      "float_probe_check": "101equally spaced beliefs in[0,1] per state; near-boundary probes within1e-10reported separately, not silently passed",
+      "mathematical_scope": "Stored constants treated as exact rationals and interpolation evaluated over real inputs; floating arithmetic is evaluated only through the separately reported finite audit"
+    },
+    "prespecified_cases": [
+      "continuous_multivariate_000/campaign0",
+      "multinomial_multivariate_000/campaign0"
+    ],
+    "summary": "All task-law cells, ties, small and negative components and structural decisions retained; descriptive numerical audit, no multiplicity-adjusted improvement claims",
+    "figures": "Prespecified multinomial run15 query and run16 chart comparison; all528state sensitivity radii and complete fresh query-component scatter"
+  },
+  "source_sha256": {
+    "decision_explanations.py": "0b2a85ce9a7c07052c458594d38939a1d6e5a49bf475219a57952282d8e8088b",
+    "decision_explanation_study.py": "45b58ee343d211756deafdf79e4e0ffa1f70a0ff13bd179ce33adc575c5081be",
+    "rl.py": "c4d99813d13d335e166a4a1d96cb4bd13ad0bb176ed55ce6b3b53cb1dcdabb60",
+    "expanded_replay.py": "cb0a25d2dbbe8696094f647769cd9a19f4e6033a4010b8823bf4260f2080f553",
+    "expanded_kernel.cpp": "d0423aa9559134bd33bf31f2a9997df76f07f38507467473a04f84afe6027645"
+  }
+}

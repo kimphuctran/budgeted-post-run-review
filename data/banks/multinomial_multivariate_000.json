@@ -1,0 +1,77 @@
+{
+  "H": 300,
+  "H0": 400,
+  "calibration_restricted_means": [
+    145.11328125,
+    145.04036458333334,
+    145.34765625
+  ],
+  "certificate_delta_per_configuration": 0.000390625,
+  "certified": [
+    true,
+    true,
+    true
+  ],
+  "chart_names": [
+    "Multinomial_deviance",
+    "MEWMA_0.20",
+    "LR_CUSUM_category1"
+  ],
+  "elapsed_seconds": 1.3662395119999928,
+  "gamma": 100,
+  "hoeffding_radius": 12.349541974444097,
+  "index": 0,
+  "lcb": [
+    142.7464052911809,
+    137.7976748224309,
+    133.2351748224309
+  ],
+  "model_sha256": "0d00a903df5f6507f291fdb7b629c726b1fe80fe792bd2ec9503faff4b8d65df",
+  "npz_sha256": "67608df9001783eba8d88f32a89642ede81e87adda6da8d2bcf9c3b588dac325",
+  "null_restricted_means": [
+    155.095947265625,
+    150.147216796875,
+    145.584716796875
+  ],
+  "null_right_censored_fraction": [
+    0.0966796875,
+    0.08544921875,
+    0.076171875
+  ],
+  "parameters": {
+    "category1_shift": 0.025,
+    "category2_shift": 0.08,
+    "cusum_shift": 0.06,
+    "dirichlet_concentration": 80.0,
+    "drift_per_observation": 0.001,
+    "n": 30,
+    "p0": [
+      0.55,
+      0.2,
+      0.15,
+      0.1
+    ]
+  },
+  "scenarios": [
+    "category1_shift",
+    "category2_shift",
+    "category1_drift",
+    "overdispersion"
+  ],
+  "schema": "multinomial_multivariate",
+  "schema_index": 4,
+  "selection_n": 384,
+  "setting": 0,
+  "source_sha256": {
+    "charts.py": "a06e8c944202d86b0914680be945c6bbf8639b0a37eeb46056e14af5dc508034",
+    "generate_banks.py": "2df6bad5f34d7fefbdbb2b2769a43275eb70beb339056bc97d2a5705d83a4ad6"
+  },
+  "status": "complete",
+  "task_id": "multinomial_multivariate_000",
+  "test_n": 768,
+  "thresholds": [
+    13.227019695728856,
+    11.402112171431902,
+    3.8186299112563136
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "acceptance": "Exact normalized numeric values; all malformed inputs rejected before disk mutation; same chart/run length/query/response posterior as v2",
+  "base_execution_manifest_sha256": "6802fb48fbb35fa2aaa05a372ed9a15d11bb316a3f71c24670b7346417d76170",
+  "base_protocol_sha256": "bc457f27194f47c89f75da395e7215458a22abd06d7f50f63b0e6cb13f1c4b42",
+  "durable_replay": "First run of the first archived campaign per schema, same raw path, policy and scripted response",
+  "invalid_inputs": [
+    "all-bool ndarray",
+    "mixed Python bool",
+    "mixed numpy bool",
+    "mixed scalar boolean ndarray",
+    "object array containing bool"
+  ],
+  "new_session_sha256": "15ce8edd79e95c84161b8def91fd8650db6a9879c9b283e77a416fa907f3e27b",
+  "numeric_inputs": "All240 archived full paths,300 vectors/path; compare ndarray and Python-list forms under old and new normalizers",
+  "old_session_sha256": "b13d13c70ac76298fc22bbc20dd3af04face8f0c5cd6745375465712e9c0d4c8",
+  "old_session_source": "research/v5_readiness/session_v2/lab_session.py",
+  "reason": "np.asarray coerces mixed boolean/numeric Python values before its dtype can be checked",
+  "scope": "A parser-only amendment with a source equivalence argument and focused checks; full ten campaigns were executed under v2, not relabelled as rerun under the amended source",
+  "source_equivalence": "Removing exactly the new first conditional guard from _observation makes the entire parsed module AST identical to v2",
+  "source_sha256": {
+    "code/charts.py": "a06e8c944202d86b0914680be945c6bbf8639b0a37eeb46056e14af5dc508034",
+    "code/lab_input_amendment.py": "f6ca101f91a62355ec81b858e35e8d83cc34d7179713a5e0fa0d867e4dc4772a",
+    "code/rl.py": "c4d99813d13d335e166a4a1d96cb4bd13ad0bb176ed55ce6b3b53cb1dcdabb60"
+  },
+  "study": "Strict input-parser amendment",
+  "tasks": [
+    "continuous_univariate_000",
+    "binomial_univariate_000",
+    "poisson_univariate_000",
+    "continuous_multivariate_000",
+    "multinomial_multivariate_000"
+  ],
+  "version": 1
+}

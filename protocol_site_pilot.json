@@ -1,0 +1,109 @@
+{
+  "title": "Prospective relevant-environment and prototype qualification protocol",
+  "created_utc": "2026-10-31T14:39:37.538866+00:00",
+  "status": "PROPOSED_NOT_EXECUTED",
+  "purpose": "Concrete next-stage evidence for TRL5/6 after local laboratory integration; no site trial or actual practitioner data is claimed.",
+  "readiness_basis": {
+    "source": "NASA NPR7123.1D Appendix E",
+    "url": "https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_7123_001D_&page_name=AppendixE",
+    "external_rating": false,
+    "current_evidence": "Laboratory interoperability/component-validation element of software TRL4; full readiness classification also needs a documented potentially relevant environment and corresponding performance predictions."
+  },
+  "site_inputs_required_before_registration": [
+    "installation and process family",
+    "sensor names, units, precision and sampling cadence",
+    "subgroup size or exposure convention",
+    "run/reset and censoring semantics",
+    "independent in-control adjudication criteria",
+    "required minimum ARL0 and confidence allocation",
+    "baseline configuration and operational cost definition",
+    "minimum worthwhile campaign gain",
+    "review labels, unavailable/ambiguous label and review deadline",
+    "representative site workloads and latency/resource targets",
+    "independent evaluation units and dependence/cluster design"
+  ],
+  "phases": [
+    {
+      "stage": "Reference qualification",
+      "execution": "Pending site data",
+      "records": [
+        "independent Phase-I cohort",
+        "chronological held-out reference assessment",
+        "contamination/missingness/dependence/exposure records"
+      ],
+      "criterion": "A justified conditional null model plus parameter/Monte Carlo error accounting; every enabled chart must satisfy the chosen minimum certificate. A goodness-of-fit nonrejection alone is not taken as proof of family validity."
+    },
+    {
+      "stage": "Shadow integration",
+      "execution": "Pending target interfaces",
+      "records": [
+        "versioned frozen model/chart/certificate contract",
+        "raw observations and event IDs",
+        "monotonic revisions, restart and replay records",
+        "immutable issued alarms",
+        "timestamped review requests/responses/deadlines"
+      ],
+      "criterion": "Conformant support and event order, no within-run chart substitution, matching uninterrupted/restarted outputs, and measured end-to-end resource/latency limits under declared representative workloads."
+    },
+    {
+      "stage": "Practitioner measurement",
+      "execution": "Pending actual practitioners",
+      "records": [
+        "response confusion and adjudicator agreement",
+        "unavailable and ambiguous rates",
+        "workload and policy/outcome strata",
+        "request turnaround and labour time",
+        "independent reference labels and their uncertainty"
+      ],
+      "criterion": "Estimate the response and timing laws before freezing the next decision-model version; report uncertainty and missingness. Scripted responses are excluded from human-benefit evidence."
+    },
+    {
+      "stage": "Prospective comparison",
+      "execution": "Pending registered evaluation design",
+      "records": [
+        "frozen candidate and baseline",
+        "prespecified environment/operating strata",
+        "prespecified practical margin",
+        "independent evaluation sample",
+        "all failures and adverse strata"
+      ],
+      "criterion": "Establish the registered cost comparison and ARL qualification under the corresponding site laws. Either justify paired counterfactual replay inputs/responses or use a separately designed controlled comparison; chosen-action logs alone do not identify the paired law.",
+      "sample_size": "Estimate variance from a separate pilot, set the confidence budget and required gain, then fix the sample size/design before assessment. Account for clustering and dependence; do not reuse an ordinary fixed-sample interval under arbitrary optional stopping."
+    },
+    {
+      "stage": "Prototype demonstration",
+      "execution": "Pending full-scale representative operation",
+      "records": [
+        "interfaces to intended systems",
+        "latency/resources at process scale",
+        "actual review workflow",
+        "model/certificate version and rollback evidence",
+        "independent outcome assessment"
+      ],
+      "criterion": "Document realistic full-scale operation and agreement with prespecified predictions before claiming TRL6-style evidence."
+    }
+  ],
+  "event_record_schema": {
+    "session_id": "string",
+    "event_id": "unique string",
+    "run_id": "string",
+    "revision": "nonnegative integer",
+    "observed_utc": "timestamp",
+    "received_utc": "timestamp",
+    "model_hash": "sha256",
+    "chart_hash": "sha256",
+    "certificate_hash": "sha256",
+    "declared_schema": "enum",
+    "observation": "schema-valid vector",
+    "selected_chart": "frozen ID",
+    "score": "finite number",
+    "first_alarm_immutable": "boolean",
+    "review_requested": "boolean",
+    "review_answer": "allowed label or explicit missing",
+    "review_latency_seconds": "nonnegative or unavailable",
+    "budget_remaining": "nonnegative integer",
+    "independent_outcome_label": "adjudicated label or unknown",
+    "adjudication_provenance": "string"
+  },
+  "unchanged_scope": "The current paper optimizes changed-run normalized costs, uses a fixed response/outcome model, and blocks the next run pending review or explicit missing response. Live reliability learning, asynchronous delay optimization, renewal economics and automatic repeated recertification require separate model changes and validation."
+}

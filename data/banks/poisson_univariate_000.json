@@ -1,0 +1,72 @@
+{
+  "H": 300,
+  "H0": 400,
+  "calibration_restricted_means": [
+    182.39453125,
+    145.12630208333334,
+    147.59114583333334
+  ],
+  "certificate_delta_per_configuration": 0.000390625,
+  "certified": [
+    true,
+    true,
+    true
+  ],
+  "chart_names": [
+    "ExactTail",
+    "EWMA_0.10",
+    "LR_CUSUM"
+  ],
+  "elapsed_seconds": 0.27169546699997227,
+  "gamma": 100,
+  "hoeffding_radius": 12.349541974444097,
+  "index": 0,
+  "lcb": [
+    172.1926943536809,
+    132.7727724786809,
+    134.7136904474309
+  ],
+  "model_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "npz_sha256": "e66c3f651612a324de50952e13211fb3c3012f439a145a7ff90e637bad9cce8a",
+  "null_restricted_means": [
+    184.542236328125,
+    145.122314453125,
+    147.063232421875
+  ],
+  "null_right_censored_fraction": [
+    0.161865234375,
+    0.067138671875,
+    0.075927734375
+  ],
+  "parameters": {
+    "cusum_mu_down": 0.5857864376269049,
+    "cusum_mu_up": 3.414213562373095,
+    "drift_per_observation": 0.042426406871192854,
+    "large_mu": 3.555634918610405,
+    "mu0": 2.0,
+    "nb_shape": 2.0,
+    "small_mu": 2.494974746830583
+  },
+  "scenarios": [
+    "small_location",
+    "large_location",
+    "linear_drift",
+    "dispersion"
+  ],
+  "schema": "poisson_univariate",
+  "schema_index": 2,
+  "selection_n": 384,
+  "setting": 0,
+  "source_sha256": {
+    "charts.py": "a06e8c944202d86b0914680be945c6bbf8639b0a37eeb46056e14af5dc508034",
+    "generate_banks.py": "2df6bad5f34d7fefbdbb2b2769a43275eb70beb339056bc97d2a5705d83a4ad6"
+  },
+  "status": "complete",
+  "task_id": "poisson_univariate_000",
+  "test_n": 768,
+  "thresholds": [
+    4.10054725034624,
+    2.3307823040751776,
+    4.132291820262289
+  ]
+}

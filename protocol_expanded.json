@@ -1,0 +1,565 @@
+{
+  "created_utc": "2026-10-30T21:25:51.089090+00:00",
+  "specification": {
+    "study": "Prospective supplementary factorial and misspecification replay",
+    "date": "2026-10-30",
+    "matched_settings": [
+      {
+        "name": "p0.5_e0.1_c0",
+        "config": {
+          "stay": 0.5,
+          "review_error": 0.1,
+          "review_cost": 0.0
+        },
+        "environment": {},
+        "persistence": 0.5,
+        "error": 0.1,
+        "charge": 0.0
+      },
+      {
+        "name": "p0.5_e0.1_c0.01",
+        "config": {
+          "stay": 0.5,
+          "review_error": 0.1,
+          "review_cost": 0.01
+        },
+        "environment": {},
+        "persistence": 0.5,
+        "error": 0.1,
+        "charge": 0.01
+      },
+      {
+        "name": "p0.5_e0.1_c0.03",
+        "config": {
+          "stay": 0.5,
+          "review_error": 0.1,
+          "review_cost": 0.03
+        },
+        "environment": {},
+        "persistence": 0.5,
+        "error": 0.1,
+        "charge": 0.03
+      },
+      {
+        "name": "p0.5_e0.4_c0",
+        "config": {
+          "stay": 0.5,
+          "review_error": 0.4,
+          "review_cost": 0.0
+        },
+        "environment": {},
+        "persistence": 0.5,
+        "error": 0.4,
+        "charge": 0.0
+      },
+      {
+        "name": "p0.5_e0.4_c0.01",
+        "config": {
+          "stay": 0.5,
+          "review_error": 0.4,
+          "review_cost": 0.01
+        },
+        "environment": {},
+        "persistence": 0.5,
+        "error": 0.4,
+        "charge": 0.01
+      },
+      {
+        "name": "p0.5_e0.4_c0.03",
+        "config": {
+          "stay": 0.5,
+          "review_error": 0.4,
+          "review_cost": 0.03
+        },
+        "environment": {},
+        "persistence": 0.5,
+        "error": 0.4,
+        "charge": 0.03
+      },
+      {
+        "name": "p0.5_e0.75_c0",
+        "config": {
+          "stay": 0.5,
+          "review_error": 0.75,
+          "review_cost": 0.0
+        },
+        "environment": {},
+        "persistence": 0.5,
+        "error": 0.75,
+        "charge": 0.0
+      },
+      {
+        "name": "p0.5_e0.75_c0.01",
+        "config": {
+          "stay": 0.5,
+          "review_error": 0.75,
+          "review_cost": 0.01
+        },
+        "environment": {},
+        "persistence": 0.5,
+        "error": 0.75,
+        "charge": 0.01
+      },
+      {
+        "name": "p0.5_e0.75_c0.03",
+        "config": {
+          "stay": 0.5,
+          "review_error": 0.75,
+          "review_cost": 0.03
+        },
+        "environment": {},
+        "persistence": 0.5,
+        "error": 0.75,
+        "charge": 0.03
+      },
+      {
+        "name": "p0.8_e0.1_c0",
+        "config": {
+          "stay": 0.8,
+          "review_error": 0.1,
+          "review_cost": 0.0
+        },
+        "environment": {},
+        "persistence": 0.8,
+        "error": 0.1,
+        "charge": 0.0
+      },
+      {
+        "name": "p0.8_e0.1_c0.01",
+        "config": {
+          "stay": 0.8,
+          "review_error": 0.1,
+          "review_cost": 0.01
+        },
+        "environment": {},
+        "persistence": 0.8,
+        "error": 0.1,
+        "charge": 0.01
+      },
+      {
+        "name": "p0.8_e0.1_c0.03",
+        "config": {
+          "stay": 0.8,
+          "review_error": 0.1,
+          "review_cost": 0.03
+        },
+        "environment": {},
+        "persistence": 0.8,
+        "error": 0.1,
+        "charge": 0.03
+      },
+      {
+        "name": "p0.8_e0.4_c0",
+        "config": {
+          "stay": 0.8,
+          "review_error": 0.4,
+          "review_cost": 0.0
+        },
+        "environment": {},
+        "persistence": 0.8,
+        "error": 0.4,
+        "charge": 0.0
+      },
+      {
+        "name": "p0.8_e0.4_c0.01",
+        "config": {
+          "stay": 0.8,
+          "review_error": 0.4,
+          "review_cost": 0.01
+        },
+        "environment": {},
+        "persistence": 0.8,
+        "error": 0.4,
+        "charge": 0.01
+      },
+      {
+        "name": "p0.8_e0.4_c0.03",
+        "config": {
+          "stay": 0.8,
+          "review_error": 0.4,
+          "review_cost": 0.03
+        },
+        "environment": {},
+        "persistence": 0.8,
+        "error": 0.4,
+        "charge": 0.03
+      },
+      {
+        "name": "p0.8_e0.75_c0",
+        "config": {
+          "stay": 0.8,
+          "review_error": 0.75,
+          "review_cost": 0.0
+        },
+        "environment": {},
+        "persistence": 0.8,
+        "error": 0.75,
+        "charge": 0.0
+      },
+      {
+        "name": "p0.8_e0.75_c0.01",
+        "config": {
+          "stay": 0.8,
+          "review_error": 0.75,
+          "review_cost": 0.01
+        },
+        "environment": {},
+        "persistence": 0.8,
+        "error": 0.75,
+        "charge": 0.01
+      },
+      {
+        "name": "p0.8_e0.75_c0.03",
+        "config": {
+          "stay": 0.8,
+          "review_error": 0.75,
+          "review_cost": 0.03
+        },
+        "environment": {},
+        "persistence": 0.8,
+        "error": 0.75,
+        "charge": 0.03
+      },
+      {
+        "name": "p0.95_e0.1_c0",
+        "config": {
+          "stay": 0.95,
+          "review_error": 0.1,
+          "review_cost": 0.0
+        },
+        "environment": {},
+        "persistence": 0.95,
+        "error": 0.1,
+        "charge": 0.0
+      },
+      {
+        "name": "p0.95_e0.1_c0.01",
+        "config": {
+          "stay": 0.95,
+          "review_error": 0.1,
+          "review_cost": 0.01
+        },
+        "environment": {},
+        "persistence": 0.95,
+        "error": 0.1,
+        "charge": 0.01
+      },
+      {
+        "name": "p0.95_e0.1_c0.03",
+        "config": {
+          "stay": 0.95,
+          "review_error": 0.1,
+          "review_cost": 0.03
+        },
+        "environment": {},
+        "persistence": 0.95,
+        "error": 0.1,
+        "charge": 0.03
+      },
+      {
+        "name": "p0.95_e0.4_c0",
+        "config": {
+          "stay": 0.95,
+          "review_error": 0.4,
+          "review_cost": 0.0
+        },
+        "environment": {},
+        "persistence": 0.95,
+        "error": 0.4,
+        "charge": 0.0
+      },
+      {
+        "name": "p0.95_e0.4_c0.01",
+        "config": {
+          "stay": 0.95,
+          "review_error": 0.4,
+          "review_cost": 0.01
+        },
+        "environment": {},
+        "persistence": 0.95,
+        "error": 0.4,
+        "charge": 0.01
+      },
+      {
+        "name": "p0.95_e0.4_c0.03",
+        "config": {
+          "stay": 0.95,
+          "review_error": 0.4,
+          "review_cost": 0.03
+        },
+        "environment": {},
+        "persistence": 0.95,
+        "error": 0.4,
+        "charge": 0.03
+      },
+      {
+        "name": "p0.95_e0.75_c0",
+        "config": {
+          "stay": 0.95,
+          "review_error": 0.75,
+          "review_cost": 0.0
+        },
+        "environment": {},
+        "persistence": 0.95,
+        "error": 0.75,
+        "charge": 0.0
+      },
+      {
+        "name": "p0.95_e0.75_c0.01",
+        "config": {
+          "stay": 0.95,
+          "review_error": 0.75,
+          "review_cost": 0.01
+        },
+        "environment": {},
+        "persistence": 0.95,
+        "error": 0.75,
+        "charge": 0.01
+      },
+      {
+        "name": "p0.95_e0.75_c0.03",
+        "config": {
+          "stay": 0.95,
+          "review_error": 0.75,
+          "review_cost": 0.03
+        },
+        "environment": {},
+        "persistence": 0.95,
+        "error": 0.75,
+        "charge": 0.03
+      }
+    ],
+    "matched_tasks": [
+      "continuous_univariate_000",
+      "continuous_univariate_001",
+      "binomial_univariate_000",
+      "binomial_univariate_001",
+      "poisson_univariate_000",
+      "poisson_univariate_001",
+      "continuous_multivariate_000",
+      "continuous_multivariate_001",
+      "multinomial_multivariate_000",
+      "multinomial_multivariate_001"
+    ],
+    "stress_settings": [
+      {
+        "name": "nominal",
+        "environment": {}
+      },
+      {
+        "name": "persistence_0p5",
+        "environment": {
+          "stay": 0.5
+        }
+      },
+      {
+        "name": "persistence_0p8",
+        "environment": {
+          "stay": 0.8
+        }
+      },
+      {
+        "name": "persistence_0p99",
+        "environment": {
+          "stay": 0.99
+        }
+      },
+      {
+        "name": "response_error_0p4",
+        "environment": {
+          "review_error": 0.4
+        }
+      },
+      {
+        "name": "response_error_0p75",
+        "environment": {
+          "review_error": 0.75
+        }
+      },
+      {
+        "name": "missing_0p5",
+        "environment": {
+          "review_missing": 0.5
+        }
+      },
+      {
+        "name": "all_missing",
+        "environment": {
+          "review_missing": 1.0
+        }
+      },
+      {
+        "name": "biased_errors",
+        "environment": {
+          "review_error": 0.4,
+          "biased_error": true
+        }
+      },
+      {
+        "name": "scenario_missing",
+        "environment": {
+          "scenario_missing": [
+            0.0,
+            0.2,
+            0.6,
+            0.9
+          ]
+        }
+      },
+      {
+        "name": "persistence_break",
+        "environment": {
+          "stay": [
+            0.95,
+            0.95,
+            0.95,
+            0.95,
+            0.95,
+            0.95,
+            0.95,
+            0.95,
+            0.95,
+            0.95,
+            0.95,
+            0.95,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ]
+        }
+      },
+      {
+        "name": "response_degradation",
+        "environment": {
+          "review_error": [
+            0.1,
+            0.1,
+            0.1,
+            0.1,
+            0.1,
+            0.1,
+            0.1,
+            0.1,
+            0.1,
+            0.1,
+            0.1,
+            0.1,
+            0.75,
+            0.75,
+            0.75,
+            0.75,
+            0.75,
+            0.75,
+            0.75,
+            0.75,
+            0.75,
+            0.75,
+            0.75,
+            0.75
+          ]
+        }
+      }
+    ],
+    "stress_tasks": [
+      "continuous_univariate_000",
+      "continuous_univariate_001",
+      "continuous_univariate_002",
+      "continuous_univariate_003",
+      "continuous_univariate_004",
+      "continuous_univariate_005",
+      "continuous_univariate_006",
+      "continuous_univariate_007",
+      "binomial_univariate_000",
+      "binomial_univariate_001",
+      "binomial_univariate_002",
+      "binomial_univariate_003",
+      "binomial_univariate_004",
+      "binomial_univariate_005",
+      "binomial_univariate_006",
+      "binomial_univariate_007",
+      "poisson_univariate_000",
+      "poisson_univariate_001",
+      "poisson_univariate_002",
+      "poisson_univariate_003",
+      "poisson_univariate_004",
+      "poisson_univariate_005",
+      "poisson_univariate_006",
+      "poisson_univariate_007",
+      "continuous_multivariate_000",
+      "continuous_multivariate_001",
+      "continuous_multivariate_002",
+      "continuous_multivariate_003",
+      "continuous_multivariate_004",
+      "continuous_multivariate_005",
+      "continuous_multivariate_006",
+      "continuous_multivariate_007",
+      "multinomial_multivariate_000",
+      "multinomial_multivariate_001",
+      "multinomial_multivariate_002",
+      "multinomial_multivariate_003",
+      "multinomial_multivariate_004",
+      "multinomial_multivariate_005",
+      "multinomial_multivariate_006",
+      "multinomial_multivariate_007"
+    ],
+    "campaigns_per_task_setting": 1000,
+    "policies": [
+      "planning_no_review",
+      "selective_joint",
+      "periodic_joint",
+      "selective_factorized"
+    ],
+    "contrasts": [
+      [
+        "selective_joint",
+        "planning_no_review"
+      ],
+      [
+        "selective_joint",
+        "periodic_joint"
+      ],
+      [
+        "selective_joint",
+        "selective_factorized"
+      ]
+    ],
+    "default_config": {
+      "horizon": 24,
+      "budget": 4,
+      "grid_size": 81,
+      "stay": 0.95,
+      "review_error": 0.1,
+      "review_missing": 0.1,
+      "review_cost": 0.01,
+      "switch_cost": 0.005,
+      "pseudocount": 0.5,
+      "initial_belief": 0.5
+    },
+    "query_tie_tolerance": 1e-12,
+    "seed_rule": "first 8 SHA256 bytes, little endian, of QREI-expansion-20261030:{group}:{setting}:{task}",
+    "bank_source": "Existing independent assessment arrays; all extension estimates condition on these fixed banks.",
+    "independence": "Fresh independent campaign tapes, independent across task-setting cells; paired across policies.",
+    "freeze": "All model/action-table hashes are written before extension campaign replay; deterministic selection-only rebuilds must match.",
+    "engineering_benchmark": "One existing-bank timing run on multinomial_multivariate_000 with seed87124 preceded protocol recording; it is excluded and did not change the specified grid.",
+    "factorized_ablation": "Replace sum_s w(z,s) P(o|s,c) R(y|s) with P(o|z,c) sum_s w(z,s) R(y|s); refit no data.",
+    "uncertainty": "Paired normal campaign Monte Carlo intervals conditional on fixed banks and models; Bonferroni intervals across all 117 reported setting-level cost contrasts. Task bootstrap is descriptive.",
+    "brier": "Mean per-run squared error of post-outcome/post-response regime probability; differs in information acquired, not a causal human-accuracy estimate.",
+    "negative_controls": "Matched persistence .5 or response error .75 supplies no useful inter-run feedback; positive-cost controls must not request review.",
+    "invalid_models_retained": "All stress laws are evaluated without tuning the nominal planner or retrospectively replacing difficult cells."
+  },
+  "source_sha256": {
+    "expanded_study.py": "6869bf812b0471fee5797d9c2eab81992c770e54502b77ec662baf58245d8edc",
+    "expanded_replay.py": "cb0a25d2dbbe8696094f647769cd9a19f4e6033a4010b8823bf4260f2080f553",
+    "expanded_kernel.cpp": "d0423aa9559134bd33bf31f2a9997df76f07f38507467473a04f84afe6027645",
+    "rl.py": "c4d99813d13d335e166a4a1d96cb4bd13ad0bb176ed55ce6b3b53cb1dcdabb60"
+  }
+}

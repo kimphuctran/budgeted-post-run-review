@@ -1,0 +1,209 @@
+{
+  "created_utc": "2026-10-24T09:04:53.840401+00:00",
+  "design_specification": {
+    "design": "Fresh reconstruction experiment; old numerical results are not reused.",
+    "seed": 20261024,
+    "tasks": [
+      "continuous_univariate_000",
+      "continuous_univariate_001",
+      "continuous_univariate_002",
+      "continuous_univariate_003",
+      "continuous_univariate_004",
+      "continuous_univariate_005",
+      "continuous_univariate_006",
+      "continuous_univariate_007",
+      "binomial_univariate_000",
+      "binomial_univariate_001",
+      "binomial_univariate_002",
+      "binomial_univariate_003",
+      "binomial_univariate_004",
+      "binomial_univariate_005",
+      "binomial_univariate_006",
+      "binomial_univariate_007",
+      "poisson_univariate_000",
+      "poisson_univariate_001",
+      "poisson_univariate_002",
+      "poisson_univariate_003",
+      "poisson_univariate_004",
+      "poisson_univariate_005",
+      "poisson_univariate_006",
+      "poisson_univariate_007",
+      "continuous_multivariate_000",
+      "continuous_multivariate_001",
+      "continuous_multivariate_002",
+      "continuous_multivariate_003",
+      "continuous_multivariate_004",
+      "continuous_multivariate_005",
+      "continuous_multivariate_006",
+      "continuous_multivariate_007",
+      "multinomial_multivariate_000",
+      "multinomial_multivariate_001",
+      "multinomial_multivariate_002",
+      "multinomial_multivariate_003",
+      "multinomial_multivariate_004",
+      "multinomial_multivariate_005",
+      "multinomial_multivariate_006",
+      "multinomial_multivariate_007"
+    ],
+    "config": {
+      "horizon": 24,
+      "budget": 4,
+      "grid_size": 81,
+      "stay": 0.95,
+      "review_error": 0.1,
+      "review_missing": 0.1,
+      "review_cost": 0.01,
+      "switch_cost": 0.005,
+      "pseudocount": 0.5,
+      "initial_belief": 0.5
+    },
+    "policies": [
+      "fixed_no_review",
+      "myopic_no_review",
+      "planning_no_review",
+      "myopic_periodic_review",
+      "planning_periodic_review",
+      "planning_random_review",
+      "planning_early_review",
+      "planning_selective_review",
+      "regime_oracle"
+    ],
+    "primary_campaigns_per_task": 400,
+    "outcome_edges_relative_H": [
+      0.05,
+      0.15,
+      0.35,
+      0.65,
+      1.0
+    ],
+    "feedback_timing": "Post-run, before the next chart choice; final-run reviews disabled.",
+    "regime_mixture": ".8 first scenario in state0, .8 last in state1; remaining .2 equally across other scenarios",
+    "smoothing": ".5 pseudocount per outcome bin conditioned on scenario and chart",
+    "periodic_review_episodes": [
+      1,
+      7,
+      13,
+      19
+    ],
+    "random_review": "Uniform subset of B of the first23 episodes, hidden from action choice; planner hazard min(1,m/(n-1))",
+    "primary_contrasts": [
+      [
+        "planning_selective_review",
+        "planning_no_review"
+      ],
+      [
+        "planning_selective_review",
+        "myopic_no_review"
+      ],
+      [
+        "planning_selective_review",
+        "planning_periodic_review"
+      ]
+    ],
+    "bootstrap_resamples": 5000,
+    "primary_family_alpha": 0.05,
+    "sensitivity_tasks": [
+      "continuous_univariate_000",
+      "continuous_univariate_001",
+      "binomial_univariate_000",
+      "binomial_univariate_001",
+      "poisson_univariate_000",
+      "poisson_univariate_001",
+      "continuous_multivariate_000",
+      "continuous_multivariate_001",
+      "multinomial_multivariate_000",
+      "multinomial_multivariate_001"
+    ],
+    "sensitivity_campaigns_per_task": 200,
+    "sensitivity_settings": [
+      {
+        "name": "nominal_subset",
+        "changes": {},
+        "environment": {}
+      },
+      {
+        "name": "review_cost_0",
+        "changes": {
+          "review_cost": 0.0
+        },
+        "environment": {}
+      },
+      {
+        "name": "review_cost_0p02",
+        "changes": {
+          "review_cost": 0.02
+        },
+        "environment": {}
+      },
+      {
+        "name": "review_error_0",
+        "changes": {
+          "review_error": 0.0
+        },
+        "environment": {}
+      },
+      {
+        "name": "review_error_0p4",
+        "changes": {
+          "review_error": 0.4
+        },
+        "environment": {}
+      },
+      {
+        "name": "review_missing_0p4",
+        "changes": {
+          "review_missing": 0.4
+        },
+        "environment": {}
+      },
+      {
+        "name": "stay_0p5",
+        "changes": {
+          "stay": 0.5
+        },
+        "environment": {}
+      },
+      {
+        "name": "stay_0p8",
+        "changes": {
+          "stay": 0.8
+        },
+        "environment": {}
+      },
+      {
+        "name": "budget_0",
+        "changes": {
+          "budget": 0
+        },
+        "environment": {}
+      },
+      {
+        "name": "budget_8",
+        "changes": {
+          "budget": 8
+        },
+        "environment": {}
+      },
+      {
+        "name": "actual_stay_0p5_model_0p95",
+        "changes": {},
+        "environment": {
+          "stay": 0.5
+        }
+      },
+      {
+        "name": "actual_error_0p4_model_0p1",
+        "changes": {},
+        "environment": {
+          "review_error": 0.4
+        }
+      }
+    ],
+    "case_rule": "Prespecified tasks continuous_multivariate_000 and multinomial_multivariate_000 campaign0; additional descriptive review example is the lexicographically first continuous_multivariate task with any nonmissing requested answer and its lowest qualifying campaign. No cost criterion is used."
+  },
+  "code_sha256": {
+    "run_study.py": "45f664abb20f05d3fdcdf52641b79c18a84ef181a4c4951a36321143198f5818",
+    "rl.py": "c4d99813d13d335e166a4a1d96cb4bd13ad0bb176ed55ce6b3b53cb1dcdabb60",
+    "summarize.py": "4b083f7897bb24c2b02a153e74e60507436615bff84cadc3ae8cafe60854fb13"
+  }
+}

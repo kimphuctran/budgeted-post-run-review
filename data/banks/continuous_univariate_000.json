@@ -1,0 +1,71 @@
+{
+  "H": 300,
+  "H0": 400,
+  "calibration_restricted_means": [
+    145.109375,
+    145.02864583333334,
+    145.38671875
+  ],
+  "certificate_delta_per_configuration": 0.000390625,
+  "certified": [
+    true,
+    true,
+    true
+  ],
+  "chart_names": [
+    "Shewhart_absZ",
+    "EWMA_0.10",
+    "CUSUM_0.50"
+  ],
+  "elapsed_seconds": 0.17298114000004716,
+  "gamma": 100,
+  "hoeffding_radius": 12.349541974444097,
+  "index": 0,
+  "lcb": [
+    130.0142275568059,
+    129.3362490411809,
+    130.9881045099309
+  ],
+  "model_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "npz_sha256": "6ba68695a2cbd3e19df09eba34253a70e4239b1d42569a82060b0bd6758c72ed",
+  "null_restricted_means": [
+    142.36376953125,
+    141.685791015625,
+    143.337646484375
+  ],
+  "null_right_censored_fraction": [
+    0.069091796875,
+    0.064453125,
+    0.06494140625
+  ],
+  "parameters": {
+    "drift_per_observation": 0.01,
+    "large_shift": 1.2,
+    "mean0": 0.0,
+    "sd0": 1.0,
+    "sd_multiplier": 1.35,
+    "small_shift": 0.25
+  },
+  "scenarios": [
+    "small_location",
+    "large_location",
+    "linear_drift",
+    "dispersion"
+  ],
+  "schema": "continuous_univariate",
+  "schema_index": 0,
+  "selection_n": 384,
+  "setting": 0,
+  "source_sha256": {
+    "charts.py": "a06e8c944202d86b0914680be945c6bbf8639b0a37eeb46056e14af5dc508034",
+    "generate_banks.py": "2df6bad5f34d7fefbdbb2b2769a43275eb70beb339056bc97d2a5705d83a4ad6"
+  },
+  "status": "complete",
+  "task_id": "continuous_univariate_000",
+  "test_n": 768,
+  "thresholds": [
+    2.7208937992367996,
+    2.3441921037548137,
+    3.919287989109942
+  ]
+}

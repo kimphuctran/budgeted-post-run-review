@@ -1,0 +1,105 @@
+{
+  "created_utc": "2026-10-30T21:58:41.412748+00:00",
+  "specification": {
+    "study": "Approximate ARL-matching sensitivity; explicitly separate from the original minimum-ARL experiment",
+    "tasks": [
+      "continuous_univariate_000",
+      "continuous_univariate_004",
+      "binomial_univariate_000",
+      "binomial_univariate_004",
+      "poisson_univariate_000",
+      "poisson_univariate_004",
+      "continuous_multivariate_000",
+      "continuous_multivariate_004",
+      "multinomial_multivariate_000",
+      "multinomial_multivariate_004"
+    ],
+    "target_null_mean_multiple": 1.5,
+    "null_calibration_paths": 4096,
+    "null_calibration_horizon_multiple": 12,
+    "null_certification_paths": 8192,
+    "null_certification_horizon_multiple": 4,
+    "certificate_family_size": 32,
+    "certificate_family_error": 0.05,
+    "null_matching_assessment_paths": 4096,
+    "null_matching_assessment_horizon_multiple": 20,
+    "selection_paths_per_scenario": 384,
+    "assessment_paths_per_scenario": 768,
+    "alternative_horizon_multiple": 3,
+    "alternative_scenarios": 4,
+    "chunk_size": 128,
+    "campaigns_per_task_law": 10000,
+    "portfolios": [
+      "original_limits",
+      "matched_limits"
+    ],
+    "policies": [
+      "planning_no_review",
+      "selective_joint",
+      "periodic_joint",
+      "selective_factorized"
+    ],
+    "cost_contrasts": [
+      [
+        "selective_joint",
+        "planning_no_review"
+      ],
+      [
+        "selective_joint",
+        "periodic_joint"
+      ],
+      [
+        "selective_joint",
+        "selective_factorized"
+      ]
+    ],
+    "settings": [
+      {
+        "name": "nominal",
+        "environment": {}
+      },
+      {
+        "name": "persistence_0p5",
+        "environment": {
+          "stay": 0.5
+        }
+      }
+    ],
+    "config": {
+      "horizon": 24,
+      "budget": 4,
+      "grid_size": 81,
+      "stay": 0.95,
+      "review_error": 0.1,
+      "review_missing": 0.1,
+      "review_cost": 0.01,
+      "switch_cost": 0.005,
+      "pseudocount": 0.5,
+      "initial_belief": 0.5
+    },
+    "reference_fits": "Reuse original frozen reference models exactly; no refit, including PCA and nearest-neighbour references.",
+    "randomized_boundary": "Binomial and Poisson ExactTail only: P0(S>h)+rho*P0(S=h)=1/(1.5*gamma); independent U at each observation. Boundary membership is stored as integer counts. Poisson mass beyond tabulation is included by its exact survival function and alarms with probability one.",
+    "other_limits": "Deterministic binary-search fit from calibration scores to mean min(T,12gamma)=1.5gamma; discrete overshoot retained.",
+    "original_portfolio": "Original limits and certificate masks reused; new selection/assessment paths shared with the matched portfolio. Original policies are refitted on these new selection paths.",
+    "independence": "Distinct SHA256 seed namespaces for null calibration, certification, matching assessment, alternative selection, assessment, randomized-boundary coins, and campaign tapes. Source protocol is frozen before any new simulated paths. Chart limits freeze before certification; complete policy tables freeze before alternative assessment and tapes.",
+    "seed_rule": "first8SHA256bytes little endian of QREI-matched-arl-20261030:{task}:{phase}:{scenario}",
+    "null_uncertainty": "Normal Monte Carlo intervals for the independent matching mean of min(T,20gamma), pointwise95 and Bonferroni95 over32chart estimates. No finite-horizon mean is labelled an exact ARL. Randomized ExactTail ARLs are analytically known under the specified null.",
+    "campaign_uncertainty": "Paired conditional normal Monte Carlo intervals. Aggregate contrasts equal-weight10fixedtasks. Bonferroni across12aggregate cost contrasts (2portfolios x2laws x3comparators); task-level and schema-level intervals descriptive unadjusted.",
+    "selection_rules": "No retuning from certificate/matching/test results. Uncertified matched charts excluded. A wholly empty portfolio is recorded and its policy comparison omitted rather than replaced by a favourable task.",
+    "query_tie_tolerance": 1e-12,
+    "scope": "No human-participant data, industrial-site inference, equal-ARL efficiency dominance, or fresh reference-fit uncertainty."
+  },
+  "source_sha256": {
+    "matched_arl_study.py": "211a15d14758aaa664de0bd40e135dbf787c728fdafec54517bb95cde29ca83a",
+    "charts.py": "a06e8c944202d86b0914680be945c6bbf8639b0a37eeb46056e14af5dc508034",
+    "rl.py": "c4d99813d13d335e166a4a1d96cb4bd13ad0bb176ed55ce6b3b53cb1dcdabb60",
+    "expanded_replay.py": "cb0a25d2dbbe8696094f647769cd9a19f4e6033a4010b8823bf4260f2080f553",
+    "expanded_kernel.cpp": "d0423aa9559134bd33bf31f2a9997df76f07f38507467473a04f84afe6027645"
+  },
+  "pre_execution_correction": {
+    "created_utc": "2026-10-30T21:59:32.313687+00:00",
+    "previous_protocol_sha256": "3756ed7322715b858f7c62205e5c687012a18d5d42b82f5e751003fa16d366f6",
+    "previous_source_sha256": "f6fa6df1ae4d2a840f34a9051ab876451b413a3944d8a4fd26359207fe89975e",
+    "reason": "Normalize Python tuple pairs to JSON arrays during frozen-specification equality comparison. First attempted execution stopped before any new simulation draw. Statistical design, parameters, RNG namespaces and frozen specification unchanged."
+  }
+}

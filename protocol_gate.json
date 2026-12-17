@@ -1,0 +1,165 @@
+{
+  "created_utc": "2026-10-30T21:26:36.602466+00:00",
+  "design": {
+    "actual_review_cost": 0.01,
+    "actual_switch_cost": 0.005,
+    "archive_policy": "All frozen candidate models; independent assessment cost vectors; validation prefix sufficient statistics and cost-array hashes.",
+    "assessment_campaigns_per_law_task": 20000,
+    "base_config": {
+      "budget": 4,
+      "grid_size": 81,
+      "horizon": 24,
+      "initial_belief": 0.5,
+      "pseudocount": 0.5,
+      "review_cost": 0.01,
+      "review_error": 0.1,
+      "review_missing": 0.1,
+      "stay": 0.95,
+      "switch_cost": 0.005
+    },
+    "baseline": "nominal planning without review",
+    "candidate_policies": [
+      [
+        "selective_nominal",
+        {}
+      ],
+      [
+        "selective_persistence_0p8",
+        {
+          "stay": 0.8
+        }
+      ],
+      [
+        "selective_cautious_review",
+        {
+          "review_cost": 0.03
+        }
+      ]
+    ],
+    "complete_campaign_laws": [
+      [
+        "nominal",
+        {
+          "review_error": 0.1,
+          "review_missing": 0.1,
+          "stay": 0.95
+        }
+      ],
+      [
+        "persistence_0p9",
+        {
+          "review_error": 0.1,
+          "review_missing": 0.1,
+          "stay": 0.9
+        }
+      ],
+      [
+        "error_0p2",
+        {
+          "review_error": 0.2,
+          "review_missing": 0.1,
+          "stay": 0.95
+        }
+      ],
+      [
+        "missing_0p3",
+        {
+          "review_error": 0.1,
+          "review_missing": 0.3,
+          "stay": 0.95
+        }
+      ],
+      [
+        "persistence_0p8",
+        {
+          "review_error": 0.1,
+          "review_missing": 0.1,
+          "stay": 0.8
+        }
+      ],
+      [
+        "persistence_0p5",
+        {
+          "review_error": 0.1,
+          "review_missing": 0.1,
+          "stay": 0.5
+        }
+      ],
+      [
+        "error_0p4",
+        {
+          "review_error": 0.4,
+          "review_missing": 0.1,
+          "stay": 0.95
+        }
+      ],
+      [
+        "scenario_missing",
+        {
+          "review_error": 0.1,
+          "review_missing": 0.1,
+          "scenario_missing": [
+            0.05,
+            0.15,
+            0.35,
+            0.6
+          ],
+          "stay": 0.95
+        }
+      ]
+    ],
+    "delta": 0.05,
+    "environment_sets": {
+      "broad": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "mild": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "nominal": [
+        0
+      ]
+    },
+    "error_allocation": "delta/(tasks*candidates*sets*sample_sizes*methods); no environment factor for IUT",
+    "methods": [
+      "empirical_bernstein_iut",
+      "empirical_bernstein_entrywise",
+      "hoeffding_iut"
+    ],
+    "planned_assessment_campaigns": 1600000,
+    "planned_validation_campaigns": 16000000,
+    "range": "2*(N*d_max+(N-1)*switch_cost)+B*review_cost; d_max from frozen paired finite bank before campaigns",
+    "scope": "Conditional on fixed empirical assessment banks; independent campaigns sampled with replacement. Fixed campaign-law mixtures only.",
+    "seed_rule": "SHA256 QREI-gate-20261030:task:phase:environment; phases validation and assessment",
+    "selection": "argmin maximum upper bound among candidates only if minimum <= 0; otherwise baseline",
+    "tasks": [
+      "continuous_univariate_000",
+      "continuous_univariate_001",
+      "binomial_univariate_000",
+      "binomial_univariate_001",
+      "poisson_univariate_000",
+      "poisson_univariate_001",
+      "continuous_multivariate_000",
+      "continuous_multivariate_001",
+      "multinomial_multivariate_000",
+      "multinomial_multivariate_001"
+    ],
+    "validation_sizes": [
+      2000,
+      10000,
+      50000,
+      200000
+    ]
+  },
+  "source_sha256": "3e8e5ab103641f2adf76f73f972e147c4a7870aa860d2c26db351e38cb1eea5a"
+}

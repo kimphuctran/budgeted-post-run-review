@@ -1,0 +1,30 @@
+{
+  "scope": "Document export and operational studies in the major revision. Study-specific metadata are retained alongside each result.",
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "packages": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.8.0",
+    "matplotlib": "3.10.8",
+    "joblib": "1.5.3",
+    "pypdf": "6.21.4",
+    "Pillow": "13.0.0",
+    "python-docx": "1.2.0"
+  },
+  "supervised_execution": {
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "sklearn": "1.8.0",
+    "xgboost": "3.4.1",
+    "threads_per_learner": 1,
+    "timing": "batched; median across40tasks; wall clock"
+  },
+  "document_engine": "pdfTeX 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian)",
+  "native_figure_formats": [
+    "TikZ",
+    "PGF"
+  ]
+}

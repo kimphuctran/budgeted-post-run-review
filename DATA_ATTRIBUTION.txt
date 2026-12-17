@@ -1,0 +1,40 @@
+DATA SOURCES AND TRANSFORMATIONS
+
+MetroPT-3
+Davari, N., Veloso, B., Ribeiro, R., and Gama, J. (2021).
+MetroPT-3 Dataset. UCI Machine Learning Repository.
+https://doi.org/10.24432/C5VW3R
+https://archive.ics.uci.edu/dataset/791/metropt+3+dataset
+License: Creative Commons Attribution 4.0 International.
+https://creativecommons.org/licenses/by/4.0/
+
+Expected derivative (not bundled): data/metropt_10min.csv, containing 25,521 observed
+10-minute bins from 1,516,948 source rows. The downloaded record spans
+1 February 2020, 00:00:00, to 1 September 2020, 03:59:50, with a median
+raw sampling interval of 10 seconds. Seven analog channels are retained:
+TP2, TP3, H1, DV_pressure, Reservoirs, Oil_temperature and Motor_current.
+Each observed bin contains the unweighted channel mean; empty bins are
+omitted and values are not interpolated. The source_rows field records
+how many observations contribute to each bin. Source attribution and
+transformation metadata are retained in results/metropt/data_provenance.json.
+
+Piston rings
+Montgomery, D. C. (1991). Introduction to Statistical Quality Control,
+2nd edition. Wiley. The 200 diameters in 40 subgroups of five are distributed
+as pistonrings with the qcc R package.
+Scrucca, L. (2004). qcc: An R package for quality control charting and
+statistical process control. R News 4(1), 11 to 17.
+https://luca-scr.github.io/qcc/reference/pistonrings.html
+Expected file (not bundled): data/revision_pistonrings.csv. The original observation order
+and trial grouping are preserved; subgroups 1 to 25 form Phase I and
+26 to 40 form Phase II. Diameters retain the source's recorded units.
+
+NASA milling
+Agogino, A., and Goebel, K. (2007). Milling Data Set. NASA Ames Prognostics
+Data Repository, NASA Ames Research Center, Moffett Field, California.
+https://www.nasa.gov/intelligent-systems-division/discovery-and-systems-health/pcoe/pcoe-data-set-repository/
+https://data.nasa.gov/dataset/milling-wear
+Expected archive (not bundled): r2/case_data/milling.zip. The mill.mat data member is
+unchanged. Obtain the original dataset description as
+Dataset_Description.pdf. The evaluation uses 167 cuts from 16 insert sets
+and the recorded post-cut wear measurements, with missing endpoints retained.

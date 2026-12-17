@@ -1,0 +1,87 @@
+{
+  "H": 300,
+  "H0": 400,
+  "calibration_restricted_means": [
+    145.18359375,
+    145.05208333333334,
+    145.04817708333334,
+    145.19921875
+  ],
+  "certificate_delta_per_configuration": 0.000390625,
+  "certified": [
+    true,
+    true,
+    true,
+    true
+  ],
+  "chart_names": [
+    "Hotelling_T2",
+    "MEWMA_0.20",
+    "PCA_Q",
+    "kNN_5"
+  ],
+  "elapsed_seconds": 4.6066920299999765,
+  "gamma": 100,
+  "hoeffding_radius": 12.349541974444097,
+  "index": 0,
+  "lcb": [
+    134.5488955255559,
+    134.1992861505559,
+    135.1055361505559,
+    130.5100771661809
+  ],
+  "model_sha256": "28881e60d60d4f972d250cafd3b73dc8cdff9c09b5f1943c03d45b23cb2c31a2",
+  "npz_sha256": "bfeed34237217a81c6a84eb100831bf1cede3a0f98342fa7767db15a27415a73",
+  "null_restricted_means": [
+    146.8984375,
+    146.548828125,
+    147.455078125,
+    142.859619140625
+  ],
+  "null_right_censored_fraction": [
+    0.083740234375,
+    0.07470703125,
+    0.07958984375,
+    0.07421875
+  ],
+  "parameters": {
+    "dense_shift": 0.35,
+    "dimension": 4,
+    "knn_k": 5,
+    "pca_retained": 2,
+    "reference_size": 256,
+    "rho0": 0.1,
+    "rho_changed": -0.1,
+    "scale_multiplier": 1.35,
+    "sd": [
+      1.0,
+      0.8,
+      1.2,
+      1.5
+    ],
+    "sparse_shift": 0.55
+  },
+  "scenarios": [
+    "sparse_location",
+    "dense_location",
+    "scale",
+    "relationship_break"
+  ],
+  "schema": "continuous_multivariate",
+  "schema_index": 3,
+  "selection_n": 384,
+  "setting": 0,
+  "source_sha256": {
+    "charts.py": "a06e8c944202d86b0914680be945c6bbf8639b0a37eeb46056e14af5dc508034",
+    "generate_banks.py": "2df6bad5f34d7fefbdbb2b2769a43275eb70beb339056bc97d2a5705d83a4ad6"
+  },
+  "status": "complete",
+  "task_id": "continuous_multivariate_000",
+  "test_n": 768,
+  "thresholds": [
+    14.345273155775232,
+    13.252810960159026,
+    8.441947863679081,
+    2.0585706910272616
+  ]
+}

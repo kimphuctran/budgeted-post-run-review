@@ -1,0 +1,91 @@
+{
+  "created_utc": "2026-10-30T21:57:45.179705+00:00",
+  "specification": {
+    "study": "Belief-grid refinement of frozen empirical outcome models",
+    "tasks": [
+      "continuous_univariate_000",
+      "continuous_univariate_004",
+      "binomial_univariate_000",
+      "binomial_univariate_004",
+      "poisson_univariate_000",
+      "poisson_univariate_004",
+      "continuous_multivariate_000",
+      "continuous_multivariate_004",
+      "multinomial_multivariate_000",
+      "multinomial_multivariate_004"
+    ],
+    "grids": [
+      41,
+      81,
+      161,
+      321
+    ],
+    "reference_grid": 321,
+    "policies": [
+      "none",
+      "selective"
+    ],
+    "settings": [
+      {
+        "name": "nominal",
+        "environment": {}
+      },
+      {
+        "name": "persistence_0p5",
+        "environment": {
+          "stay": 0.5
+        }
+      }
+    ],
+    "campaigns_per_task_setting": 10000,
+    "default_config": {
+      "horizon": 24,
+      "budget": 4,
+      "grid_size": 81,
+      "stay": 0.95,
+      "review_error": 0.1,
+      "review_missing": 0.1,
+      "review_cost": 0.01,
+      "switch_cost": 0.005,
+      "pseudocount": 0.5,
+      "initial_belief": 0.5
+    },
+    "config_change": "Only grid_size changes; all outcome kernels, costs, transitions and response parameters remain nominal and frozen.",
+    "query_tie_tolerance": 1e-12,
+    "seed_rule": "First8SHA256bytes little endian of QREI-grid-20261030:{task}:{setting}",
+    "model_freeze": "All40model archives and80policy tables are written and hashed before any new assessment tape is drawn or assessment array loaded by this extension.",
+    "bank_scope": "Fixed original independent assessment banks; no new raw process paths, null calibration or human responses.",
+    "common_random_numbers": "All eight grid-policy combinations share each exogenous campaign tape; different task-setting cells use independent seeds.",
+    "primary_contrasts": "Grids41,81,161 minus321 for each of two modes and two environment laws;12aggregate contrasts with Bonferroni-adjusted normal MonteCarlo intervals.",
+    "secondary_contrasts": "Selective minus no-review at each grid and law; ordinary conditional MonteCarlo intervals, descriptive.",
+    "aggregation": "Equal weight on ten designed tasks. MCSE=sqrt(sum(task paired sample variances/campaigns))/10. No between-industrial-site inference.",
+    "task_contrasts": "All120task-grid-mode-law contrasts against321 retained with pointwise MonteCarlo intervals.",
+    "common_state_probes": {
+      "beliefs": "201equally spaced points on[0,1]",
+      "remaining_runs": [
+        2,
+        6,
+        12,
+        24
+      ],
+      "remaining_tokens": [
+        0,
+        1,
+        4
+      ],
+      "chart_choice": "Every previous chart and the no-previous-chart symbol; all combinations tested as deterministic numerical probes, not occupancy-weighted estimates.",
+      "query_choice": "Every eligible selected chart and every outcome bin0,...,5; m=1,4 only because m=0 structurally forbids review; previous chart is irrelevant after chart selection and is not duplicated.",
+      "reference": "Compare each grid with321 at identical beliefs and resource states; exact current-belief filtering, no trajectory-state substitution."
+    },
+    "trajectory_disagreements": "Compare same run index of paired campaign trajectories against321; includes accumulated effects of earlier divergent decisions, unlike common-state probes.",
+    "numerical_reference": "321points is not claimed exact. Refinement assesses stability, not global optimality.",
+    "timing": "One observed solve duration per task-grid-mode; descriptive shared-runtime measurements, not a controlled hardware benchmark. Storage is exact array byte count.",
+    "original81_verification": "Recreate the original expanded-study four-policy fingerprint from the selection bank at81points and compare with its frozen stress registry. Compare retained original model arrays where available."
+  },
+  "source_sha256": {
+    "grid_study.py": "a02b03b27b1618f4397d2eceb08c39a69412267ed1da46eda28854d9a001461a",
+    "rl.py": "c4d99813d13d335e166a4a1d96cb4bd13ad0bb176ed55ce6b3b53cb1dcdabb60",
+    "expanded_replay.py": "cb0a25d2dbbe8696094f647769cd9a19f4e6033a4010b8823bf4260f2080f553",
+    "expanded_kernel.cpp": "d0423aa9559134bd33bf31f2a9997df76f07f38507467473a04f84afe6027645"
+  }
+}
