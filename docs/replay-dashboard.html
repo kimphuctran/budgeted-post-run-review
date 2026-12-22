@@ -18,8 +18,16 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font
 .note{margin-top:17px;border-left:3px solid #8a9fad;background:#e6edf3;padding:11px 15px;color:#445b70;font-size:13px}.foot{margin-top:12px;color:#607587;font-size:12px}
 @media(max-width:850px){.top,.panelhead{align-items:flex-start;flex-direction:column}.cards{grid-template-columns:repeat(2,1fr)}main{padding:20px 14px}.panel{overflow-x:auto}table{min-width:670px}}
 </style>
+<style>
+.kpt-picker{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin:0 auto;max-width:1280px;padding:8px 16px;font:600 14px/1.4 system-ui,sans-serif;color:#173653}
+.kpt-picker select{font:inherit;text-transform:none;letter-spacing:normal;color:inherit;background:white;border:1px solid #8a9eae;border-radius:6px;min-height:36px;width:auto;max-width:100%;padding:5px 10px;cursor:pointer}
+.kpt-picker select:focus-visible{outline:3px solid #21909c;outline-offset:2px}
+@media print{.kpt-picker{display:none}}
+
+</style>
 </head>
 <body>
+<label class="kpt-picker"><span>Language</span><select><option lang="en" value="en">English</option><option lang="fr" value="fr">Français</option><option lang="vi" value="vi">Tiếng Việt</option><option lang="nl" value="nl">Nederlands</option></select></label>
 <header><b>Adaptive control-chart selection</b><span>Kim Phuc Tran · Research replay</span></header>
 <main>
 <div class="top"><div><h1>Budgeted post-run review</h1><p class="subtitle" id="scope"></p></div><label class="field" for="schema">Data schema<select id="schema"></select></label></div>
@@ -64,5 +72,130 @@ function render(){
   }
 }
 el("schema").addEventListener("change",render);render();
+</script>
+<script>
+/* Local interface messages. # represents one value computed by the model. */
+(() => {
+  const names = {en:'English',fr:'Français',vi:'Tiếng Việt',nl:'Nederlands'};
+  const messages = {
+    "Adaptive control-chart selection | Replay report": ["Sélection adaptative de cartes de contrôle · Rapport de simulation", "Chọn biểu đồ kiểm soát thích ứng · Báo cáo mô phỏng", "Adaptieve keuze van regelkaarten · Simulatieverslag"],
+    "Adaptive control-chart selection": ["Sélection adaptative de cartes de contrôle", "Chọn biểu đồ kiểm soát thích ứng", "Adaptieve keuze van regelkaarten"],
+    "Kim Phuc Tran · Research replay": ["Kim Phuc Tran · Reproduction de l’étude", "Kim Phuc Tran · Tái hiện nghiên cứu", "Kim Phuc Tran · Herhaling van het onderzoek"],
+    "Budgeted post-run review": ["Réexamen après exécution sous contrainte de budget", "Đánh giá sau mỗi lượt chạy với ngân sách giới hạn", "Beoordeling na afloop met beperkt budget"],
+    "Data schema": ["Schéma des données", "Cấu trúc dữ liệu", "Gegevensschema"],
+    "Selective review · mean cost": ["Réexamen sélectif · coût moyen", "Đánh giá chọn lọc · chi phí trung bình", "Selectieve beoordeling · gemiddelde kosten"],
+    "Planning with selective review": ["Planification avec réexamen sélectif", "Lập kế hoạch có đánh giá chọn lọc", "Planning met selectieve beoordeling"],
+    "No review · mean cost": ["Sans réexamen · coût moyen", "Không đánh giá · chi phí trung bình", "Geen beoordeling · gemiddelde kosten"],
+    "Planning without review": ["Planification sans réexamen", "Lập kế hoạch không đánh giá", "Planning zonder beoordeling"],
+    "Reviews used per campaign": ["Réexamens par campagne", "Số lần đánh giá mỗi đợt", "Beoordelingen per campagne"],
+    "Cost difference vs. no review": ["Écart de coût par rapport à l’absence de réexamen", "Chênh lệch chi phí so với không đánh giá", "Kostenverschil t.o.v. geen beoordeling"],
+    "Selective minus no review": ["Sélectif moins sans réexamen", "Chọn lọc trừ không đánh giá", "Selectief min geen beoordeling"],
+    "Policy comparison": ["Comparaison des stratégies", "So sánh chính sách", "Strategieën vergelijken"],
+    "Mean costs per campaign · lower is better": ["Coûts moyens par campagne · à minimiser", "Chi phí trung bình mỗi đợt · càng thấp càng tốt", "Gemiddelde kosten per campagne · lager is beter"],
+    "Detection": ["Détection", "Phát hiện", "Detectie"],
+    "Review": ["Réexamen", "Đánh giá", "Beoordeling"],
+    "Switching": ["Changement", "Chuyển đổi", "Wisseling"],
+    "Policy": ["Stratégie", "Chính sách", "Strategie"],
+    "Cost (from zero)": ["Coût (depuis zéro)", "Chi phí (từ 0)", "Kosten (vanaf nul)"],
+    "Total cost": ["Coût total", "Tổng chi phí", "Totale kosten"],
+    "Reviews": ["Réexamens", "Số lần đánh giá", "Beoordelingen"],
+    "Switches": ["Changements", "Số lần chuyển đổi", "Wisselingen"],
+    "Oracle uses the simulated true regime; it is a benchmark, not an available operating policy.": ["L’oracle connaît le vrai régime simulé. Il sert de référence et ne peut pas être utilisé en exploitation.", "Phương án tiên tri biết chế độ thực trong mô phỏng. Đây là chuẩn so sánh, không thể triển khai trong vận hành.", "Het orakel kent het werkelijke gesimuleerde regime. Het is een referentie en is in de praktijk niet beschikbaar."],
+    "This dashboard reports a small synthetic quick replay, not the full published study. Differences are descriptive; no statistical superiority is inferred.": ["Ce tableau présente une petite simulation synthétique, et non l’intégralité de l’étude publiée. Les écarts sont descriptifs et ne démontrent aucune supériorité statistique.", "Bảng này trình bày mô phỏng nhanh trên dữ liệu tổng hợp, không bao quát toàn bộ nghiên cứu đã công bố. Chênh lệch chỉ mang tính mô tả và không chứng minh ưu thế thống kê.", "Dit overzicht toont een korte simulatie met synthetische gegevens en omvat slechts een deel van de gepubliceerde studie. De verschillen zijn beschrijvend en tonen geen statistische superioriteit aan."],
+    "Fixed chart · no review": ["Carte fixe · sans réexamen", "Biểu đồ cố định · không đánh giá", "Vaste kaart · geen beoordeling"],
+    "Myopic · no review": ["Court terme · sans réexamen", "Ngắn hạn · không đánh giá", "Korte termijn · geen beoordeling"],
+    "Planning · no review": ["Planification · sans réexamen", "Lập kế hoạch · không đánh giá", "Planning · geen beoordeling"],
+    "Myopic · periodic": ["Court terme · périodique", "Ngắn hạn · định kỳ", "Korte termijn · periodiek"],
+    "Planning · periodic": ["Planification · périodique", "Lập kế hoạch · định kỳ", "Planning · periodiek"],
+    "Planning · random": ["Planification · aléatoire", "Lập kế hoạch · ngẫu nhiên", "Planning · willekeurig"],
+    "Planning · early": ["Planification · précoce", "Lập kế hoạch · sớm", "Planning · vroeg"],
+    "Planning · selective": ["Planification · sélectif", "Lập kế hoạch · chọn lọc", "Planning · selectief"],
+    "Regime oracle": ["Oracle du régime", "Biết trước chế độ", "Regime-orakel"],
+    "All schemas": ["Tous les schémas", "Tất cả cấu trúc", "Alle schema’s"],
+    "Continuous · univariate": ["Continu · univarié", "Liên tục · đơn biến", "Continu · univariaat"],
+    "Continuous · multivariate": ["Continu · multivarié", "Liên tục · đa biến", "Continu · multivariaat"],
+    "Binomial · univariate": ["Binomial · univarié", "Nhị thức · đơn biến", "Binomiaal · univariaat"],
+    "Poisson · univariate": ["Poisson · univarié", "Poisson · đơn biến", "Poisson · univariaat"],
+    "Multinomial · multivariate": ["Multinomial · multivarié", "Đa thức · đa biến", "Multinomiaal · multivariaat"],
+    "# synthetic tasks · # campaigns per task · # runs per campaign · # reviews maximum": ["# tâches simulées · # campagnes par tâche · # exécutions par campagne · # réexamens maximum", "# nhiệm vụ mô phỏng · # đợt mỗi nhiệm vụ · # lượt chạy mỗi đợt · tối đa # lần đánh giá", "# gesimuleerde taken · # campagnes per taak · # runs per campagne · maximaal # beoordelingen"],
+    "Mean reviews / hard budget": ["Réexamens moyens / plafond", "Số lần đánh giá trung bình / giới hạn", "Gemiddeld aantal beoordelingen / limiet"],
+    "Cost (#–#)": ["Coût (#–#)", "Chi phí (#–#)", "Kosten (#–#)"],
+    "Cost #": ["Coût #", "Chi phí #", "Kosten #"],
+    "detection_cost: #": ["Détection · #", "Phát hiện · #", "Detectie · #"],
+    "review_cost: #": ["Réexamen · #", "Đánh giá · #", "Beoordeling · #"],
+    "switch_cost: #": ["Changement · #", "Chuyển đổi · #", "Wisseling · #"]
+  };
+  const preference = 'kpt-lab-language';
+  const requested = new URL(location.href).searchParams.get('lang');
+  let saved;
+  try { saved = localStorage.getItem(preference); } catch {}
+  const languages = Object.keys(names);
+  let language = [requested, saved, 'en'].find(id => languages.includes(id));
+  const picker = document.querySelector('.kpt-picker select');
+  const label = document.querySelector('.kpt-picker span');
+  function choose() {
+    document.documentElement.lang = language;
+    picker.value = language;
+    label.textContent = ['Language','Langue','Ngôn ngữ','Taal'][languages.indexOf(language)];
+    visit(document.body); visit(document.querySelector("title"));
+  }
+  picker.addEventListener('change', () => {
+    language = picker.value;
+    try { localStorage.setItem(preference, language); } catch {}
+    try {
+      const url = new URL(location.href);
+      url.searchParams.set('lang', language);
+      window.history.replaceState(window.history.state,'',url);
+    } catch {}
+    choose();
+  });
+  // Track English source text separately from displayed text, without recreating
+  // form controls or changing option values, model parameters or students' answers.
+  const source = new WeakMap();
+  const attrs = ['title','alt','placeholder','aria-label'];
+  function translate(text) {
+    if (language === 'en' || !text || !/[a-zA-Z]/.test(text)) return text;
+    const clean = text.trim().replace(/\s+/g,' ');
+    const values = [];
+    let key = clean.replace(/[−-]?\d+(?:[.,]\d+)*/g, n => {values.push(n);return '#';});
+    let token;
+    
+    const row = Object.hasOwn(messages,key) && messages[key];
+    if (!row) return text;
+    let pos = 0;
+    const result = row[languages.indexOf(language)-1].replace(/#/g, () => values[pos++]).replace(/@/g, () => token);
+    return text.replace(text.trim(), () => result);
+  }
+  function apply(node, attr) {
+    const current = attr ? node.getAttribute(attr) : node.data;
+    const info = source.get(node) || {};
+    const prev = info[attr];
+    const original = prev && prev.shown === current ? prev.original : current;
+    const shown = translate(original);
+    if (shown === current) return;
+    info[attr] = {original, shown};
+    source.set(node, info);
+    if (attr) node.setAttribute(attr, shown);
+    else node.data = shown;
+  }
+  function visit(node) {
+    if (node.nodeType === 3) { apply(node); return; }
+    if (node.nodeType !== 1 || node.matches('script,style,code,pre,textarea,noscript,.kpt-picker')) return;
+    for (const attr of attrs) if (node.hasAttribute(attr)) apply(node, attr);
+    if (node.tagName === 'OPTION' && !node.hasAttribute('value')) node.value = node.value;
+    for (const child of node.childNodes) visit(child);
+  }
+  const watcher = new MutationObserver(records => {
+    for (const record of records) {
+      if (!record.target.isConnected || record.target.parentElement?.closest('.kpt-picker,script,style,code,pre,textarea')) continue;
+      if (record.type === 'attributes') apply(record.target, record.attributeName);
+      else if (record.type === 'characterData') visit(record.target);
+      else for (const child of record.addedNodes) visit(child);
+    }
+  });
+  watcher.observe(document.body,{subtree:true, childList:true, characterData:true, attributes:true, attributeFilter:attrs});
+  choose();
+})();
+
 </script>
 </body></html>
