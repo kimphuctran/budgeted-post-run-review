@@ -27,7 +27,7 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font
 </style>
 </head>
 <body>
-<label class="kpt-picker"><span>Language</span><select><option lang="en" value="en">English</option><option lang="fr" value="fr">Français</option><option lang="vi" value="vi">Tiếng Việt</option><option lang="nl" value="nl">Nederlands</option></select></label>
+<label class="kpt-picker"><span>Language</span><select><option lang="en" value="en">English</option><option lang="fr" value="fr">Français</option><option lang="nl" value="nl">Nederlands</option><option lang="vi" value="vi">Tiếng Việt</option></select></label>
 <header><b>Adaptive control-chart selection</b><span>Kim Phuc Tran · Research replay</span></header>
 <main>
 <div class="top"><div><h1>Budgeted post-run review</h1><p class="subtitle" id="scope"></p></div><label class="field" for="schema">Data schema<select id="schema"></select></label></div>
@@ -125,12 +125,9 @@ el("schema").addEventListener("change",render);render();
     "review_cost: #": ["Réexamen · #", "Đánh giá · #", "Beoordeling · #"],
     "switch_cost: #": ["Changement · #", "Chuyển đổi · #", "Wisseling · #"]
   };
-  const preference = 'kpt-lab-language';
   const requested = new URL(location.href).searchParams.get('lang');
-  let saved;
-  try { saved = localStorage.getItem(preference); } catch {}
   const languages = Object.keys(names);
-  let language = [requested, saved, 'en'].find(id => languages.includes(id));
+  let language = languages.includes(requested) ? requested : 'en';
   const picker = document.querySelector('.kpt-picker select');
   const label = document.querySelector('.kpt-picker span');
   function choose() {
@@ -141,7 +138,6 @@ el("schema").addEventListener("change",render);render();
   }
   picker.addEventListener('change', () => {
     language = picker.value;
-    try { localStorage.setItem(preference, language); } catch {}
     try {
       const url = new URL(location.href);
       url.searchParams.set('lang', language);
