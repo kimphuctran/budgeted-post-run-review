@@ -1,5 +1,7 @@
 # Budgeted post-run review for adaptive control-chart selection
 
+**English** · [Français](README.fr.md) · [Nederlands](README.nl.md) · [Tiếng Việt](README.vi.md)
+
 **Kim Phuc Tran. Quality and Reliability Engineering International, accepted December 2026.**
 
 Research code for adaptive monitoring with a finite review budget. The method
